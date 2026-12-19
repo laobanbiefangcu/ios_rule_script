@@ -38,8 +38,6 @@ payload:
   - DOMAIN-SUFFIX,localhost
   - DOMAIN-SUFFIX,adguard.com
   - DOMAIN-SUFFIX,todesk.com
-  - DOMAIN-SUFFIX,gazellegames.net
-  - DOMAIN-SUFFIX,brokenstones.is
   - DOMAIN-KEYWORD,ipv4
   - DOMAIN-KEYWORD,ipv6
   - DOMAIN-SUFFIX,onon.top
