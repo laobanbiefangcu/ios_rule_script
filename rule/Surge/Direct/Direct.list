@@ -16,7 +16,6 @@ DOMAIN-KEYWORD,aria2
 DOMAIN-KEYWORD,heiyan
 DOMAIN-SUFFIX,heiyan.com
 DOMAIN-SUFFIX,lenovo.com
-DOMAIN-SUFFIX,amazon.cn
 DOMAIN-SUFFIX,onlyme.top
 DOMAIN-SUFFIX,keepup.ltd
 DOMAIN-SUFFIX,chiphell.com
@@ -77,7 +76,6 @@ DOMAIN-SUFFIX,880606.xyz
 DOMAIN-SUFFIX,privado.io
 DOMAIN-SUFFIX,hust.edu.cn
 DOMAIN,tls-desktop.dingtalk.com
-DOMAIN,api.cloudflare.com
 DOMAIN,fwa.lifesizecloud.com
 IP-CIDR,38.22.94.0/22,no-resolve
 DOMAIN,lightsail.digital-nvme.com
