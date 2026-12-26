@@ -1,0 +1,17 @@
+#!name=Blued去广告
+#!desc=移除开屏广告、各页面横幅推广、"我的"页面横幅。可单独使用，也可搭配「广告平台拦截器」。
+#!category=去广告
+#!date=2026-12-26
+
+[Rule]
+DOMAIN,aaid.uyunad.com,REJECT
+
+[Map Local]
+^https:\/\/moments\.irisgw\.cn\/blued\/splash\? data-type=text data="{\"code\":200,\"message\":\"\",\"data\":[]}" status-code=200 header="Content-Type:application/json"
+
+[Body Rewrite]
+http-response-jq ^https:\/\/moments\.irisgw\.cn\/blued\/promotion\/banners 'if (.data | type) == "array" then .data |= map(if type == "object" then map_values(if type == "object" and has("banners") then .banners = [] else . end) else . end) else . end'
+http-response-jq ^https:\/\/social\.irisgw\.cn\/users\/\d+\/more\/ios 'if (.data | type) == "array" and (.data[0] | type) == "object" then .data[0].banner = {} | .data[0].healthy_banner = [] else . end'
+
+[MITM]
+hostname = %APPEND% moments.irisgw.cn, social.irisgw.cn

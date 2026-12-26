@@ -1,0 +1,24 @@
+#!name=翻咔去广告
+#!desc=移除开屏广告（含第三方平台和翻咔自有广告）、广告上报、引导弹窗。可单独使用，也可搭配「广告平台拦截器」。
+#!category=去广告
+#!date=2026-12-26
+
+[Rule]
+DOMAIN-SUFFIX,66mobi.com,REJECT
+DOMAIN-SUFFIX,adwangmai.com,REJECT
+DOMAIN,m.magicacid.cn,REJECT
+
+[Map Local]
+# 开屏广告位列表
+^https:\/\/api\.finka\.cn\/ad\/list(\?|$) data-type=text data="{\"status\":200,\"style\":\"toast\",\"success\":true,\"data\":{\"splashAdNew\":{\"hotBootInterval\":60,\"startupMediaHotStartList\":[],\"cacheTimeInterval\":1800,\"startupMediaList\":[],\"coldBootInterval\":1,\"timeOut\":5}}}" status-code=200 header="Content-Type:application/json"
+# 广告请求与曝光上报
+^https:\/\/api\.finka\.cn\/ad\/(request|show|exposure\/count\/new)(\?|$) data-type=text data="{\"status\":200,\"style\":\"toast\",\"success\":true,\"data\":{}}" status-code=200 header="Content-Type:application/json"
+
+[Body Rewrite]
+# 总配置里的开屏广告（含翻咔自有广告）
+http-response-jq ^https:\/\/api\.finka\.cn\/constants\/ios 'if (.data | type) == "object" then (if (.data.splashAdNew | type) == "object" then .data.splashAdNew.startupMediaList = [] | .data.splashAdNew.startupMediaHotStartList = [] else . end) | (if .data | has("adFeedConfig") then .data.adFeedConfig = [] else . end) else . end'
+# 引导弹窗（想保留就删掉下面这一行）
+http-response-jq ^https:\/\/api\.finka\.cn\/window\/v2\/config 'if (.data | type) == "object" then .data.list = [] else . end'
+
+[MITM]
+hostname = %APPEND% api.finka.cn
